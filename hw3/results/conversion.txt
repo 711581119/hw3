@@ -1,0 +1,4 @@
+L=80 M=441 P=1025 H(0)=80 wc=pi/441
+Windowed unit-gain sinc sum=0.907666310758; normalization=88.1381175568
+Input: 176400 frames at 44100 Hz; output: 32000 frames at 8000 Hz
+Delay: 0.000145124716553 seconds; clipped channel samples: 0

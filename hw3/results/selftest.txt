@@ -1,0 +1,21 @@
+PASS FIR symmetry and H(0)=80
+PASS ceil(N*80/441), including short inputs
+Reference max absolute error: 0
+PASS polyphase equals explicit upsample/FIR/downsample, both channels
+PASS silence remains exact zero
+PASS left impulse response and no right-channel leakage
+Constant-input worst deviation: 0.000394209789 (finite-filter phase ripple)
+PASS constant gain within finite-window tolerance
+PASS analysis FFT matches direct DFT
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS tone gain agrees with H(f)/80 (including aliasing)
+PASS PCM endpoints do not clip
+PASS WAV header round-trip
+PASS WAV sample round-trip
+PASS WAV skips odd-length JUNK chunk
+PASS truncated RIFF rejected
+Self-test failures: 0

@@ -1,0 +1,12 @@
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+__pycache__/
+hw3/hw3
+hw3/results/coefficients.csv
+hw3/results/response_*.csv
+hw3/results/spectrogram_*.csv
+hw3/results/waveforms.csv
+hw3/results/test_tmp.wav

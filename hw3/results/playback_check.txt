@@ -1,0 +1,4 @@
+Platform: Windows
+Check: System.Media.SoundPlayer.Load() on the generated output.wav
+Result: loaded successfully, without a decoding exception.
+Scope: WAV decoder compatibility; no subjective listening assessment claimed.
