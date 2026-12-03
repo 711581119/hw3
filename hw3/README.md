@@ -6,7 +6,15 @@
 
 ## 1. 題目與檔案
 
-依據 [2026 年 README](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/README.md) 與 [題目投影片](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/DSP-Assignment-3%2820261210%29.pptx)。投影片沿用舊版部分文字，長度與索引依今年 README：$n=0,\ldots,P-1$，共 1025 點，並非 1026 點。
+依據 [2026 年 README](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/README.md) 與 [題目投影片](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/DSP-Assignment-3%2820261210%29.pptx)。投影片沿用舊版部分文字，長度與索引依今年 README： # HW3：以 LCCDE 實作低通濾波器及取樣率轉換
+
+**學號：711581119　姓名：方景鋐**
+
+將 44.1 kHz、雙聲道、16-bit PCM 音樂訊號轉成 8 kHz、雙聲道、16-bit PCM。採用題目指定的升取樣倍率 $L=80$、降取樣倍率 $M=441$、FIR 長度 $P=1025$。所有訊號產生、濾波器設計、轉換、頻譜計算及驗證均以 C 實作；Python 僅讀取 C 輸出的 CSV 繪圖。
+
+## 1. 題目與檔案
+
+依據 [2026 年 README](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/README.md) 與 [題目投影片](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/DSP-Assignment-3%2820261210%29.pptx)。投影片沿用舊版部分文字，長度與索引依今年 n=0,\ldots,P-1`$ ，共 1025 點，並非 1026 點。
 
 | 檔案 | 用途 |
 |---|---|
@@ -146,7 +154,163 @@ $$
 y[m]=v[mM]=\sum_{k=0}^{1024}h[k]u[mM-k].
 $$
 
-只有 $mM-k$ 是 $L$ 的倍數時，$u[mM-k]$ 才可能非零。定義
+只有 $mM-k$ 是 $L$ 的倍數時， # HW3：以 LCCDE 實作低通濾波器及取樣率轉換
+
+**學號：711581119　姓名：方景鋐**
+
+將 44.1 kHz、雙聲道、16-bit PCM 音樂訊號轉成 8 kHz、雙聲道、16-bit PCM。採用題目指定的升取樣倍率 $L=80$、降取樣倍率 $M=441$、FIR 長度 $P=1025$。所有訊號產生、濾波器設計、轉換、頻譜計算及驗證均以 C 實作；Python 僅讀取 C 輸出的 CSV 繪圖。
+
+## 1. 題目與檔案
+
+依據 [2026 年 README](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/README.md) 與 [題目投影片](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/DSP-Assignment-3%2820261210%29.pptx)。投影片沿用舊版部分文字，長度與索引依今年 README： # HW3：以 LCCDE 實作低通濾波器及取樣率轉換
+
+**學號：711581119　姓名：方景鋐**
+
+將 44.1 kHz、雙聲道、16-bit PCM 音樂訊號轉成 8 kHz、雙聲道、16-bit PCM。採用題目指定的升取樣倍率 $L=80$、降取樣倍率 $M=441$、FIR 長度 $P=1025$。所有訊號產生、濾波器設計、轉換、頻譜計算及驗證均以 C 實作；Python 僅讀取 C 輸出的 CSV 繪圖。
+
+## 1. 題目與檔案
+
+依據 [2026 年 README](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/README.md) 與 [題目投影片](https://github.com/cychiang-ntpu/dsp2026/blob/master/assignments/hw3_sampling_rate_lccde/DSP-Assignment-3%2820261210%29.pptx)。投影片沿用舊版部分文字，長度與索引依今年 n=0,\ldots,P-1`$ ，共 1025 點，並非 1026 點。
+
+| 檔案 | 用途 |
+|---|---|
+| `hw3.c` | C11 主程式，含 demo、convert、analyze、selftest 四種模式 |
+| `input.wav` | C 產生的原創 4 秒雙聲道合成旋律，44.1 kHz／16-bit PCM |
+| `output.wav` | 實際轉換結果，8 kHz／16-bit PCM，保留雙聲道 |
+| `plot_results.py` | 只讀 CSV 畫圖，不設計濾波器、不重取樣、不做 FFT |
+| `figures/` | 已產生的五張圖，GitHub 可直接查看 |
+| `results/selftest.txt` | C 自動測試完整紀錄 |
+| `results/conversion.txt` | 取樣數、濾波器參數、延遲及削波紀錄 |
+| `results/tone_test.csv` | 單頻測試的理論與實測增益 |
+| `results/audio_metrics.csv` | 實際 PCM WAV 的取樣率、長度、peak、RMS |
+| `Makefile`、`build_msvc.cmd`、`run_demo.cmd` | Linux/macOS 與 Windows 的編譯、執行指令 |
+
+為避免儲存大量可重建資料，係數、頻率響應、波形及 STFT 的中間 CSV 不納入版本控制；執行 `analyze` 即可產生。WAV、PNG 與精簡測試紀錄已直接提交，不必先執行程式才看得到結果。
+
+## 2. 取樣率與截止頻率推導
+
+### 2.1 升降取樣倍率
+
+有理數取樣率轉換滿足
+
+$$
+F_{s,\mathrm{out}}=\frac{L}{M}F_{s,\mathrm{in}}.
+$$
+
+因此
+
+$$
+\frac{L}{M}=\frac{8000}{44100}=\frac{80}{441},\qquad L=80,\quad M=441.
+$$
+
+插入零值後的中間取樣率為
+
+$$
+F_{s,h}=L F_{s,\mathrm{in}}=80\times44100=3\,528\,000\ \mathrm{Hz}.
+$$
+
+先升取樣，再低通濾波，最後降取樣。兩個聲道使用相同係數，各自計算，沒有混成單聲道。
+
+### 2.2 為什麼截止頻率是 $\pi/441$？
+
+以下的數位角頻率都以**中間取樣率 3.528 MHz** 正規化：
+
+- 插零使原輸入的基本頻帶壓縮到 $|\omega|\leq\pi/L$，低通需要抑制頻譜影像。
+- 每 $M$ 點保留一點前，必須限制在 $|\omega|\leq\pi/M$，才符合降取樣的理想防混疊條件。
+
+同時滿足兩者，理想截止頻率應取
+
+$$
+\omega_c=\min\left(\frac{\pi}{L},\frac{\pi}{M}\right)
+=\frac{\pi}{441}\approx0.00712379\ \mathrm{rad/sample}.
+$$
+
+換算回實際頻率：
+
+$$
+f_c=\frac{\omega_c}{2\pi}F_{s,h}
+=\frac{3\,528\,000}{882}=4000\ \mathrm{Hz}.
+$$
+
+這也是 8 kHz 輸出的 Nyquist 頻率。不能拿 $\pi/441$ 再乘原本的 44.1 kHz 來換算，因為濾波器位於升取樣之後。
+
+### 2.3 為什麼低通濾波器的增益是 $L$？
+
+插零序列定義為
+
+$$
+u[n]=\begin{cases}
+x[n/L],&n\equiv0\pmod L,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+以常數輸入 $x[n]=A$ 為例，每 $L$ 個高取樣率樣本只有一個值是 $A$，其平均變成 $A/L$。要讓內插後的低頻幅度回到 $A$，理想低通通帶需要增益 $L=80$。這是在補償插零，不是將最後的音量放大 80 倍。
+
+有限長度的濾波器會有微小相位分支增益差異，因此即使總係數和為 80，也不代表每一個常數輸出樣本完全相同；第 7 節有量測此誤差。
+
+## 3. 1025 點 FIR 設計與 LCCDE
+
+採用 Hamming window：
+
+$$
+w[n]=0.54-0.46\cos\left(\frac{2\pi n}{P-1}\right),\quad 0\leq n\leq1024.
+$$
+
+對稱中心 $D=(P-1)/2=512$，先計算題目給的單位增益原型
+
+$$
+g[n]=\begin{cases}
+\dfrac{\sin[\omega_c(n-D)]}{\pi(n-D)}w[n],&n\neq D,\\
+\dfrac{\omega_c}{\pi}w[D],&n=D.
+\end{cases}
+$$
+
+中心點以極限值處理，避免 $0/0$。有限長截斷後，原型係數和不恰好是 1，本次為
+
+$$
+S=\sum_{n=0}^{1024}g[n]=0.907666310758.
+$$
+
+因此實作採用 DC 正規化：
+
+$$
+h[n]=\frac{L}{S}g[n],\qquad \sum_{n=0}^{1024}h[n]=80.
+$$
+
+其中比例常數 $L/S=88.1381175568$。這比直接取 $80g[n]$ 多了一個有限長濾波器的 DC 修正；直接乘 80 的 DC 增益約為 72.6133。本修正只縮放整條響應，保留指定的截止設計值、Hamming window 和 1025 點長度。
+
+FIR 的線性常係數差分方程式（LCCDE）為
+
+$$
+v[n]=\sum_{k=0}^{1024}h[k]u[n-k]
+=h[0]u[n]+h[1]u[n-1]+\cdots+h[1024]u[n-1024].
+$$
+
+初始狀態為零，輸入範圍外視為零。沒有回授項，所以它是 FIR；其系統函數為
+
+$$
+H(z)=\sum_{k=0}^{1024}h[k]z^{-k}.
+$$
+
+由於 $h[k]=h[1024-k]$，具有線性相位，群延遲為中間取樣率的 512 點：
+
+$$
+\tau=\frac{512}{3\,528\,000}\approx0.145125\ \mathrm{ms}
+=\frac{512}{441}\text{ 個輸出取樣間隔}.
+$$
+
+![FIR impulse response](figures/impulse_response.png)
+
+## 4. 多相觀點與略過零值運算
+
+降取樣後
+
+$$
+y[m]=v[mM]=\sum_{k=0}^{1024}h[k]u[mM-k].
+$$
+
+u[mM-k]`$ 才可能非零。定義
 
 $$
 p_m=(mM)\bmod L,\qquad q_m=\left\lfloor\frac{mM}{L}\right\rfloor.
@@ -154,9 +318,9 @@ $$
 
 令 $k=p_m+rL$，則
 
-$$
-y[m]=\sum_{r:\,p_m+rL<P}h[p_m+rL]x[q_m-r].
-$$
+```math
+y[m]=\sum_{r=0}^{\left\lfloor (P-1-p_m)/L \right\rfloor} h[p_m+rL]x[q_m-r].
+```
 
 這等同於選用第 $p_m$ 個多相分支 $e_{p_m}[r]=h[p_m+rL]$。程式的 `convert()` 正是這個式子，不需要配置長度為原音訊 80 倍的插零陣列，也不必計算最後會被丟掉的高取樣率輸出。
 
