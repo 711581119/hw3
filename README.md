@@ -9,6 +9,7 @@
 - [輸出 output.wav](hw3/output.wav)：8 kHz、雙聲道、16-bit PCM，4 秒。
 - [頻率響應](hw3/figures/filter_response.png)／[Spectrogram](hw3/figures/spectrograms.png)／[測試紀錄](hw3/results/selftest.txt)。
 
-題目：[課程 HW3](https://github.com/cychiang-ntpu/dsp2026/tree/master/assignments/hw3_sampling_rate_lccde)。
+## 數位訊號處理作業存放說明
 
-繳交時在 LMS 填入本 repository URL，以及完成版本的完整 commit SHA；GitHub 上的提交不等於完成 LMS 登錄。
+由於最初未注意到四份作業須共用同一個個人 repo 的規定，
+因此各份作業分別存放於獨立的 repo 中。
